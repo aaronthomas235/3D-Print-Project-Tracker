@@ -11,14 +11,14 @@ namespace ThreeDPrintProjectTracker.Engine.Models.Materials
     {
         public static Spool Default => new()
         {
-            Id = Guid.Empty,
+            Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"),
             Name = "New Spool",
             OuterDiameterMm = 200,
             HubDiameterMm = 52,
             WidthMm = 60,
             EmptyWeightGrams = 250,
             RemainingWeightGrams = 1000,
-            Material = DefaultMaterialCatalog.Pla,
+            MaterialId = DefaultMaterialCatalog.Pla.Id,
             Colour = Color.White
         };
     }

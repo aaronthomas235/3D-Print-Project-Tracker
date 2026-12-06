@@ -12,6 +12,8 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Materials
         void AddSpool(Spool spool);
         void UpdateSpool(Spool spool);
         bool RemoveSpool(Guid id);
+
+        void ReplaceSpools(IEnumerable<Spool> spools);
         IReadOnlyCollection<Spool> GetAllSpools();
     }
 }

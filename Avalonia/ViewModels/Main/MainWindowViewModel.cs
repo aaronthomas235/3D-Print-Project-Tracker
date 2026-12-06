@@ -171,16 +171,12 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
         private async Task SaveProjectsAsync()
         {
-            if (string.IsNullOrWhiteSpace(ProjectsRootFolder) || ProjectTreeItems.Count == 0)
+            if (string.IsNullOrWhiteSpace(ProjectsRootFolder))
             {
                 return;
             }
 
-            var models = ProjectTreeItems
-                .Select(vm => vm.ToModelRecursive())
-                .ToList();
-
-            await _projectTreeCoordinationService.SaveProjectsAsync(ProjectsRootFolder, models);
+            await _projectTreeCoordinationService.SaveProjectsAsync(ProjectsRootFolder);
         }
 
         private async Task ShowManageFilamentsAsync()
@@ -229,6 +225,8 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
                 vm.CollapseAll();
                 ProjectTreeItems.Add(vm);
             }
+
+            ReloadProfiles();
         }
 
         private void ReloadProfiles()

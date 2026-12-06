@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using ThreeDPrintProjectTracker.Engine.Models.Printing;
+using System.Linq;
 using ThreeDPrintProjectTracker.Engine.Interfaces.Printing;
+using ThreeDPrintProjectTracker.Engine.Models.Printing;
 
 namespace ThreeDPrintProjectTracker.Engine.Services.Printing
 {
@@ -58,7 +59,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
 
         public bool RemoveProfile(Guid id)
         {
-            if (id == Guid.Empty)
+            if (id == _defaultProfileId)
             {
                 throw new InvalidOperationException("Cannot remove default/reference profile.");
             }
@@ -68,6 +69,27 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
                 ProfilesChanged?.Invoke();
 
             return removed;
+        }
+
+        public void ReplaceProfiles(IEnumerable<PrinterProfile> profiles)
+        {
+            ArgumentNullException.ThrowIfNull(profiles);
+
+            var replacement = profiles.ToDictionary(p => p.Id);
+
+            if (!replacement.ContainsKey(_defaultProfileId))
+            {
+                throw new InvalidOperationException("The project must contain the default printer profile.");
+            }
+
+            _profiles.Clear();
+
+            foreach (var profile in replacement)
+            {
+                _profiles.Add(profile.Key, profile.Value);
+            }
+
+            ProfilesChanged?.Invoke();
         }
 
         public IReadOnlyCollection<PrinterProfile> GetAllPrinterProfiles() => _profiles.Values;

@@ -17,6 +17,8 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Materials
         void UpdateMaterial(MaterialDefinition material);
         bool RemoveMaterial(Guid id);
 
+        void ReplaceMaterials(IEnumerable<MaterialDefinition> materials);
+
         IReadOnlyCollection<MaterialDefinition> GetAllMaterials();
     }
 }

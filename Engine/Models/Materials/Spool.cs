@@ -15,7 +15,7 @@ namespace ThreeDPrintProjectTracker.Engine.Models.Materials
         public required double HubDiameterMm { get; init; }
         public required double WidthMm { get; init; }
         public required double EmptyWeightGrams { get; init; }
-        public required MaterialDefinition Material { get; init; }
+        public required Guid MaterialId { get; init; }
         public double RemainingWeightGrams { get; set; }
         public Color Colour { get; set; }
     }
