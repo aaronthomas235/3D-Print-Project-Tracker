@@ -6,7 +6,7 @@ namespace ThreeDPrintProjectTracker.Engine.Models.Printing
     {
         public static PrinterProfile Default => new()
         {
-            Id = Guid.Empty,
+            Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
             Name = "Reference 0.4mm FDM Printer",
 
             // ───── Hardware ─────

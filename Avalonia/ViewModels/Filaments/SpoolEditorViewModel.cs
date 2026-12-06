@@ -1,16 +1,10 @@
 ﻿using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using ThreeDPrintProjectTracker.Avalonia.Services;
 using ThreeDPrintProjectTracker.Engine.Models.Materials;
-using DrawingColour = System.Drawing.Color;
 
 namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 {
@@ -56,7 +50,7 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
         public SpoolEditorViewModel(Spool model, IReadOnlyList<MaterialDefinition> materials)
         {
             Model = model ?? throw new ArgumentNullException(nameof(model));
-            Materials = materials ?? throw new ArgumentNullException(nameof(model));
+            Materials = materials ?? throw new ArgumentNullException(nameof(materials));
 
             LoadFromModel(model);
         }
@@ -74,7 +68,8 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
             Colour = model.Colour.ToAvalonia();
 
-            SelectedMaterial = model.Material;
+            SelectedMaterial = Materials.FirstOrDefault(material => material.Id == model.MaterialId )
+                ?? throw new InvalidOperationException($"Material with ID {model.MaterialId} could not be found.");
         }
 
         public bool HasChanges =>
@@ -84,7 +79,7 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
             WidthMm != Model.WidthMm ||
             EmptyWeightGrams != Model.EmptyWeightGrams ||
             RemainingWeightGrams != Model.RemainingWeightGrams ||
-            SelectedMaterial?.Id != Model.Material.Id ||
+            SelectedMaterial?.Id != Model.MaterialId ||
             Colour.ToDrawing() != Model.Colour;
 
         public double RemainingPercentage => (RemainingWeightGrams + EmptyWeightGrams) == 0
@@ -106,7 +101,7 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
                 WidthMm = WidthMm,
                 EmptyWeightGrams = EmptyWeightGrams,
                 RemainingWeightGrams = RemainingWeightGrams,
-                Material = SelectedMaterial,
+                MaterialId = SelectedMaterial.Id,
                 Colour = Colour.ToDrawing()
             };
         }

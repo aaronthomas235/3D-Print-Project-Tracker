@@ -2,8 +2,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -12,6 +14,7 @@ using ThreeDPrintProjectTracker.Engine.Interfaces;
 using ThreeDPrintProjectTracker.Engine.Interfaces.Printing;
 using ThreeDPrintProjectTracker.Engine.Interfaces.UI;
 using ThreeDPrintProjectTracker.Engine.Models.Printing;
+using ThreeDPrintProjectTracker.Engine.Models.Projects;
 
 namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 {
@@ -97,6 +100,49 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
             ReloadProfiles();
         }
 
+        private string GetRelativePath(ProjectTreeItemViewModel item)
+        {
+            return Path.GetRelativePath(ProjectsRootFolder!, item.FilePath).Replace('\\', '/');
+        }
+
+        private IEnumerable<ProjectTreeItemViewModel> FlattenTree(ProjectTreeItemViewModel item)
+        {
+            yield return item;
+
+            foreach (var child in item.Children)
+            {
+                foreach (var descendant in FlattenTree(child))
+                {
+                    yield return descendant;
+                }
+            }
+        }
+
+        private TreeViewState CaptureTreeViewState()
+        {
+            var state = new TreeViewState();
+
+            foreach (var item in ProjectTreeItems.SelectMany(FlattenTree))
+            {
+                var path = GetRelativePath(item);
+
+                if (item.IsCompleted)
+                    state.CheckedPaths.Add(path);
+
+                if (item.IsExpanded)
+                    state.ExpandedPaths.Add(path);
+            }
+
+            return new TreeViewState
+            {
+                CheckedPaths = state.CheckedPaths,
+                ExpandedPaths = state.ExpandedPaths,
+                SelectedPath = ClickedProjectTreeItem == null
+                    ? null
+                    : GetRelativePath(ClickedProjectTreeItem)
+            };
+        }
+
         private async Task HandleClickedProjectTreeItemChangedAsync()
         {
             try
@@ -156,31 +202,28 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(ProjectsRootFolder))
-            {
-                ProjectsRootFolder = await _folderSelectionService.SelectFolderAsync(window);
+            var folder = await _folderSelectionService.SelectFolderAsync(window);
 
-                if (string.IsNullOrWhiteSpace(ProjectsRootFolder))
-                {
-                    return;
-                }
+            if (string.IsNullOrWhiteSpace(folder))
+            {
+                return;
             }
+
+            ProjectsRootFolder = folder;
 
             await LoadProjectsAsync();
         }
 
         private async Task SaveProjectsAsync()
         {
-            if (string.IsNullOrWhiteSpace(ProjectsRootFolder) || ProjectTreeItems.Count == 0)
+            if (string.IsNullOrWhiteSpace(ProjectsRootFolder))
             {
                 return;
             }
 
-            var models = ProjectTreeItems
-                .Select(vm => vm.ToModelRecursive())
-                .ToList();
+            var treeViewState = CaptureTreeViewState();
 
-            await _projectTreeCoordinationService.SaveProjectsAsync(ProjectsRootFolder, models);
+            await _projectTreeCoordinationService.SaveProjectsAsync(ProjectsRootFolder, treeViewState);
         }
 
         private async Task ShowManageFilamentsAsync()
@@ -219,16 +262,20 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
         private async Task LoadProjectsAsync()
         {
+            ClickedProjectTreeItem = null;
             ProjectTreeItems.Clear();
 
-            var models = await _projectTreeCoordinationService.LoadProjectsAsync(ProjectsRootFolder!);
+            var result = await _projectTreeCoordinationService.LoadProjectsAsync(ProjectsRootFolder!);
 
-            foreach (var model in models)
+            foreach (var model in result.ProjectTreeItems)
             {
                 var vm = _projectTreeItemViewModelFactory.Create(model);
-                vm.CollapseAll();
                 ProjectTreeItems.Add(vm);
             }
+
+            RestoreTreeViewState(result.TreeViewState);
+
+            ReloadProfiles();
         }
 
         private void ReloadProfiles()
@@ -244,6 +291,26 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
             SelectedPrinterProfile = PrinterProfiles.FirstOrDefault(p => p.Id == currentProfileId) ?? PrinterProfiles.FirstOrDefault();
 
+        }
+
+        private void RestoreTreeViewState(TreeViewState state)
+        {
+            var comparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+
+            var items = ProjectTreeItems.SelectMany(FlattenTree).ToDictionary(GetRelativePath, comparer);
+            foreach (var item in items.Values)
+            {
+                item.IsExpanded = state.ExpandedPaths.Contains(GetRelativePath(item), comparer);
+            }
+
+            foreach (var item in items.Values)
+            {
+                item.RestoreCompletionState(state.CheckedPaths.Contains(GetRelativePath(item), comparer));
+            }
+
+            ClickedProjectTreeItem = state.SelectedPath != null && items.TryGetValue(state.SelectedPath, out var selected)
+                ? selected
+                : null;
         }
     }
 }

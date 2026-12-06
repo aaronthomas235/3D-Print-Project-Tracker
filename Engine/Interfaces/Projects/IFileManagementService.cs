@@ -6,7 +6,8 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Projects
 {
     public interface IFileManagementService
     {
-        Task<IReadOnlyList<ProjectTreeItem>> LoadProjectModelsAsync(string rootFolderPath);
-        Task SaveProjectsAsync(string rootFolder, IReadOnlyList<ProjectTreeItem> items);
+        Task<ProjectSaveData?> LoadProjectAsync(string projectFolderPath);
+
+        Task SaveProjectAsync(string projectFolderPath, ProjectSaveData project);
     }
 }

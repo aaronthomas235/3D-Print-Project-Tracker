@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using ThreeDPrintProjectTracker.Engine.Interfaces.Materials;
 using ThreeDPrintProjectTracker.Engine.Models.Materials;
 
@@ -8,13 +9,15 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
     public class SpoolService : ISpoolService
     {
         private readonly Dictionary<Guid, Spool> _spools;
+        private readonly IMaterialService _materialService;
 
         public event Action? SpoolsChanged;
 
         private readonly Guid _defaultSpoolId;
 
-        public SpoolService()
+        public SpoolService(IMaterialService materialService)
         {
+            _materialService = materialService;
             var defaultSpool = DefaultSpools.Default;
             _defaultSpoolId = defaultSpool.Id;
 
@@ -42,7 +45,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
                 throw new InvalidOperationException($"Spool with ID {spool.Id} already exists.");
             }
 
-            if (spool.Material == null)
+            if (_materialService.GetMaterialById(spool.MaterialId) == null)
             {
                 throw new InvalidOperationException("Spool must have a material.");
             }
@@ -58,7 +61,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
                 throw new KeyNotFoundException($"Spool with ID {spool.Id} not found.");
             }
 
-            if (spool.Material == null)
+            if (_materialService.GetMaterialById(spool.MaterialId) == null)
             {
                 throw new InvalidOperationException("Spool must have a material.");
             }
@@ -69,7 +72,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
 
         public bool RemoveSpool(Guid id)
         {
-            if (id == Guid.Empty)
+            if (id == _defaultSpoolId)
             {
                 throw new InvalidOperationException("Cannot remove default/reference spool.");
             }
@@ -80,6 +83,35 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
                 SpoolsChanged?.Invoke();
 
             return removed;
+        }
+
+        public void ReplaceSpools(IEnumerable<Spool> spools)
+        {
+            ArgumentNullException.ThrowIfNull(spools);
+
+            var replacement = spools.ToDictionary(s => s.Id);
+
+            if (!replacement.ContainsKey(_defaultSpoolId))
+            {
+                throw new InvalidOperationException("The project must contain the default spool.");
+            }
+
+            foreach (var spool in replacement.Values)
+            {
+                if (_materialService.GetMaterialById(spool.MaterialId) == null)
+                {
+                    throw new InvalidOperationException($"Material with ID {spool.MaterialId} does not exist.");
+                }
+            }
+
+            _spools.Clear();
+
+            foreach (var spool in replacement)
+            {
+                _spools.Add(spool.Key, spool.Value);
+            }
+
+            SpoolsChanged?.Invoke();
         }
 
         public IReadOnlyCollection<Spool> GetAllSpools() => _spools.Values;

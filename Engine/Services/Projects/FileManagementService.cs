@@ -6,6 +6,7 @@ using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using ThreeDPrintProjectTracker.Engine.Models.Projects;
 using ThreeDPrintProjectTracker.Engine.Interfaces.Projects;
+using ThreeDPrintProjectTracker.Engine.Serialisation;
 
 namespace ThreeDPrintProjectTracker.Engine.Services.Projects
 {
@@ -13,49 +14,54 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Projects
     {
         private const string SaveFileName = "projectSaveData.json";
 
-        public async Task<IReadOnlyList<ProjectTreeItem>> LoadProjectModelsAsync(string rootFolderPath)
+        private static readonly JsonSerializerOptions JsonOptions = new()
         {
-            if (string.IsNullOrWhiteSpace(rootFolderPath) || !Directory.Exists(rootFolderPath))
-            {
-                return Array.Empty<ProjectTreeItem>();
-            }
+            WriteIndented = true,
+            Converters =
+        {
+            new JsonStringEnumConverter(),
+            new DrawingColorJsonConverter()
+        }
+        };
 
-            string saveFilePath = Path.Combine(rootFolderPath, SaveFileName);
+        public async Task<ProjectSaveData?> LoadProjectAsync(
+            string projectFolderPath)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(projectFolderPath);
+
+            string saveFilePath = Path.Combine(
+                projectFolderPath,
+                SaveFileName);
 
             if (!File.Exists(saveFilePath))
-            {
-                return Array.Empty<ProjectTreeItem>();
-            }
+                return null;
 
             string json = await File.ReadAllTextAsync(saveFilePath);
 
-            var options = new JsonSerializerOptions
-            {
-                ReferenceHandler = ReferenceHandler.IgnoreCycles
-            };
+            var project = JsonSerializer.Deserialize<ProjectSaveData>(
+                json,
+                JsonOptions);
 
-            return JsonSerializer.Deserialize<List<ProjectTreeItem>>(json, options) ?? new List<ProjectTreeItem>();
+            return project ?? throw new JsonException(
+                "The project save file contains no project data.");
         }
 
-        public async Task SaveProjectsAsync(string rootFolderPath, IReadOnlyList<ProjectTreeItem> items)
+        public async Task SaveProjectAsync(
+            string projectFolderPath,
+            ProjectSaveData project)
         {
-            if (string.IsNullOrWhiteSpace(rootFolderPath) || items == null)
-            {
-                return;
-            }
+            ArgumentException.ThrowIfNullOrWhiteSpace(projectFolderPath);
+            ArgumentNullException.ThrowIfNull(project);
 
-            Directory.CreateDirectory(rootFolderPath);
+            Directory.CreateDirectory(projectFolderPath);
 
-            var options = new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                ReferenceHandler = ReferenceHandler.IgnoreCycles
-            };
+            string saveFilePath = Path.Combine(
+                projectFolderPath,
+                SaveFileName);
 
-            string json = JsonSerializer.Serialize(items, options);
-            string savePath = Path.Combine(rootFolderPath, SaveFileName);
+            string json = JsonSerializer.Serialize(project, JsonOptions);
 
-            await File.WriteAllTextAsync(savePath, json);
+            await File.WriteAllTextAsync(saveFilePath, json);
         }
     }
 }

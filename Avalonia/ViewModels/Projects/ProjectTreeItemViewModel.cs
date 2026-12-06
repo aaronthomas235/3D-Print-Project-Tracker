@@ -41,6 +41,8 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
         [NotifyPropertyChangedFor(nameof(MaterialUsageDisplay))]
         private MaterialEstimate? materialUsage;
 
+        private bool _isRestoringCompletionState;
+
 
         public string? DimensionsDisplay => Dimensions is null
             ? (IsAnalysable ? "Measuring Dimensions..." : null)
@@ -180,6 +182,20 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
             if (IsCompleted != allCompleted)
             {
                 IsCompleted = allCompleted;
+            }
+        }
+
+        public void RestoreCompletionState(bool value)
+        {
+            _isRestoringCompletionState = true;
+
+            try
+            {
+                IsCompleted = value;
+            }
+            finally
+            {
+                _isRestoringCompletionState = false;
             }
         }
     }

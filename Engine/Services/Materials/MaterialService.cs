@@ -63,7 +63,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
 
         public bool RemoveMaterial(Guid id)
         {
-            if (id == Guid.Empty)
+            if (id == _defaultMaterialId)
             {
                 throw new InvalidOperationException("Cannot remove default/reference material.");
             }
@@ -74,6 +74,27 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
                 MaterialsChanged?.Invoke();
 
             return removed;
+        }
+
+        public void ReplaceMaterials(IEnumerable<MaterialDefinition> materials)
+        {
+            ArgumentNullException.ThrowIfNull(materials);
+
+            var replacement = materials.ToDictionary(m => m.Id);
+
+            if (!replacement.ContainsKey(_defaultMaterialId))
+            {
+                throw new InvalidOperationException("The project must contain the default PLA material.");
+            }
+
+            _materials.Clear();
+
+            foreach (var material in replacement)
+            {
+                _materials.Add(material.Key, material.Value);
+            }
+
+            MaterialsChanged?.Invoke();
         }
 
         public IReadOnlyCollection<MaterialDefinition> GetAllMaterials() => _materials.Values;

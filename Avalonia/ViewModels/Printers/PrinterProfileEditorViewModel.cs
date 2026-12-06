@@ -9,8 +9,7 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
     public partial class PrinterProfileEditorViewModel : ObservableObject
     {
         // Backing model
-        [ObservableProperty]
-        private PrinterProfile _model;
+        [ObservableProperty] private PrinterProfile _model;
 
         // UI helpers
         public IReadOnlyList<double> NozzleDiameterOptions { get; } = new[]
