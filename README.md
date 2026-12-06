@@ -22,12 +22,16 @@
 
 ## Screenshots
 
+**Main Window**
 ![Main Window](docs/screenshots/main-window.png)
 
+**Printer Profile Manager**
 ![Manage Printers](docs/screenshots/manage-printers.png)
 
+**Filament Manager**
 ![Manage Filaments](docs/screenshots/manage-filaments.png)
 
+**Material Manager**
 ![Manage Materials](docs/screenshots/manage-materials.png)
 
 License: [MIT](./LICENSE)
