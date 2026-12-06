@@ -11,8 +11,9 @@ namespace ThreeDPrintProjectTracker.Avalonia.Services
         {
             if (Application.Current is App app)
             {
-                app.RequestedThemeVariant = useDarkTheme ? ThemeVariant.Dark : ThemeVariant.Light;
-                //App.SetTheme(useDarkTheme);
+                app.RequestedThemeVariant = useDarkTheme
+                    ? ThemeVariant.Dark
+                    : ThemeVariant.Light;
             }
         }
     }

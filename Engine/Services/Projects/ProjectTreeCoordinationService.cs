@@ -44,37 +44,40 @@ namespace ThreeDPrintProjectTracker.Engine.Services
                 ?? throw new ArgumentNullException(nameof(spoolService));
         }
 
-        public async Task<IReadOnlyList<ProjectTreeItem>> LoadProjectsAsync(
-            string projectFolderPath)
+        public async Task<ProjectLoadResult> LoadProjectsAsync(string projectFolderPath)
         {
-            var project = await _fileManagementService.LoadProjectAsync(
-                projectFolderPath);
+            var project = await _fileManagementService.LoadProjectAsync(projectFolderPath);
 
-            // No save file means this is a new project.
-            // The services already contain their factory defaults.
             if (project != null)
             {
                 ValidateProject(project);
 
-                // Restore in dependency order.
                 _materialService.ReplaceMaterials(project.Materials);
                 _printerProfileService.ReplaceProfiles(project.PrinterProfiles);
                 _spoolService.ReplaceSpools(project.Spools);
             }
 
-            // The filesystem tree is derived from the actual folder.
-            return _projectTreeBuilderService.BuildTree(projectFolderPath);
+            var tree = _projectTreeBuilderService.BuildTree(projectFolderPath);
+
+            return new ProjectLoadResult
+            {
+                ProjectTreeItems = tree,
+                TreeViewState = project?.TreeView ?? new TreeViewState()
+            };
         }
 
-        public async Task SaveProjectsAsync(string projectFolderPath)
+        public async Task SaveProjectsAsync(string projectFolderPath, TreeViewState treeViewState)
         {
+            ArgumentNullException.ThrowIfNull(treeViewState);
+
             var project = new ProjectSaveData
             {
                 Version = 1,
                 Materials = _materialService.GetAllMaterials().ToList(),
                 PrinterProfiles = _printerProfileService
                     .GetAllPrinterProfiles().ToList(),
-                Spools = _spoolService.GetAllSpools().ToList()
+                Spools = _spoolService.GetAllSpools().ToList(),
+                TreeView = treeViewState
             };
 
             await _fileManagementService.SaveProjectAsync(

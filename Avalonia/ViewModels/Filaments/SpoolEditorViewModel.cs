@@ -1,16 +1,10 @@
 ﻿using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using ThreeDPrintProjectTracker.Avalonia.Services;
 using ThreeDPrintProjectTracker.Engine.Models.Materials;
-using DrawingColour = System.Drawing.Color;
 
 namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 {
@@ -74,11 +68,8 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
             Colour = model.Colour.ToAvalonia();
 
-            SelectedMaterial = Materials.FirstOrDefault(
-                material => material.Id == model.MaterialId
-                ) ?? throw new InvalidOperationException(
-                    $"Material with ID {model.MaterialId} could not be found."
-                    );
+            SelectedMaterial = Materials.FirstOrDefault(material => material.Id == model.MaterialId )
+                ?? throw new InvalidOperationException($"Material with ID {model.MaterialId} could not be found.");
         }
 
         public bool HasChanges =>

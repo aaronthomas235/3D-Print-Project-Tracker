@@ -118,7 +118,6 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
                 spool.RefreshMaterial();
             }
 
-            // Refresh the editor's available material choices too.
             if (SelectedSpool != null)
             {
                 Editor = new SpoolEditorViewModel(

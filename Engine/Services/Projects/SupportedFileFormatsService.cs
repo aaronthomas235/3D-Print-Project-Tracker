@@ -8,7 +8,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services
     {
         private readonly HashSet<string> _supportedFileExtensionsSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            ".stl", ".obj", ".3mf", ".amf" //".dae", ".ply", ".gltf", ".glb", ".x3d"
+            ".stl", ".obj", ".3mf", ".amf"
         };
 
         public bool IsExtensionSupported(string extension)
