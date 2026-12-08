@@ -13,7 +13,7 @@
 		<Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}"/>
 		<Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
 		<Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}"/>
-		<Setter Property="CornerRadius" Value="{DynamicResource CornerRadius.Small}"/>
+		<Setter Property="CornerRadius" Value="{DynamicResource Radius.Small}"/>
 		
 		<Setter Property="FontSize" Value="{DynamicResource FontSize.Body}"/>
 		<Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>

@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ThreeDPrintProjectTracker.Avalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="using:ThreeDPrintProjectTracker.Avalonia.ViewModels.Help"
+        mc:Ignorable="d"
+        x:Class="ThreeDPrintProjectTracker.Avalonia.Views.Help.AboutWindow"
+        x:DataType="viewmodels:AboutWindowViewModel"
+        Background="{DynamicResource MainBackgroundBrush}"
+        Icon="/Assets/3D_Print_Project_Tracker.ico"
+        Title="About My Project"
+        WindowStartupLocation="CenterOwner"
+        MinWidth="{DynamicResource Window.About.MinWidth}"
+        MinHeight="{DynamicResource Window.About.MinHeight}"
+        Width="{DynamicResource Window.About.Width}"
+        Height="{DynamicResource Window.About.Height}">
+    
+    <Grid RowDefinitions="*,Auto" Classes="PanelContainer">
+        <StackPanel Grid.Row="0" Classes="Content">
+            <Image Source="/Assets/3D_Print_Project_Tracker.png" Classes="AboutIcon"/>
+            
+            <TextBlock Text="{Binding ApplicationName}" Classes="Title"/>
+            <TextBlock Text="{Binding Version, StringFormat='Version {0}'}" Classes="BaseText HorizontallyCentered"/>
+            <TextBlock Text="{Binding Description}" Classes="BaseText Description"/>
+            
+            <Border Classes="Divider"/>
+            
+            <TextBlock Text="Made for the 3D printing community" Classes="BaseText Heading"/>
+            <TextBlock Text="Organise projects, manage materials and track print progress." Classes="BaseText Description"/>
+            
+            <StackPanel Classes="ActionsBar">
+                <Button Content="GitHub Repository" Classes="SecondaryButton" Command="{Binding OpenRepositoryCommand}"/>
+                <Button Content="Report an Issue" Classes="SecondaryButton" Command="{Binding ReportIssueCommand}"/>
+            </StackPanel>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Classes="Footer">
+            <TextBlock Text="{Binding Copyright}" Classes="BaseText SecondaryStatusText"/>
+            <Button Content="Close" IsCancel="True" Classes=" PrimaryButton CancelButton"/>
+        </StackPanel>
+    </Grid>
+</Window>

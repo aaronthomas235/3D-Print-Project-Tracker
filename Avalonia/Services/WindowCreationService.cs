@@ -5,6 +5,7 @@ using ThreeDPrintProjectTracker.Engine.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
+using ThreeDPrintProjectTracker.Avalonia.Views.Help;
 
 namespace ThreeDPrintProjectTracker.Avalonia.Services
 {
@@ -37,5 +38,7 @@ namespace ThreeDPrintProjectTracker.Avalonia.Services
         public async Task ShowManageFilamentsAsync() => await ShowDialogAsync<ManageFilamentsWindow>();
 
         public async Task ShowManageMaterialsAsync() => await ShowDialogAsync<ManageMaterialsWindow>();
+        public async Task ShowGettingStartedAsync() => await ShowDialogAsync<GettingStartedWindow>();
+        public async Task ShowAboutAsync() => await ShowDialogAsync<AboutWindow>();
     }
 }

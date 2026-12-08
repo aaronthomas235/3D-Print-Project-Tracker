@@ -1,115 +1,126 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Panel Container -->
-    <Style Selector="Grid.PanelContainer">
+	<Style Selector="Grid.PanelContainer">
 		<Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
-    </Style>
+	</Style>
 
-    <Style Selector="Border.PanelContainer">
+	<Style Selector="Border.PanelContainer">
 		<Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
-    </Style>
+	</Style>
 
-    <!-- Common Panel -->
-    <Style Selector="Border.PanelCommon">
-        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Medium}" />
-        <Setter Property="Padding" Value="{DynamicResource Padding.Panel}" />
-        <Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
-        <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
-    </Style>
+	<Style Selector="Border.PanelCommon">
+		<Setter Property="CornerRadius" Value="{DynamicResource Radius.Medium}" />
+		<Setter Property="Padding" Value="{DynamicResource Padding.Panel}" />
+		<Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
+		<Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+	</Style>
 
-    <!-- Navigation Panel -->
-    <Style Selector="Border.PanelNavigation">
-        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Medium}" />
-        <Setter Property="Padding" Value="{DynamicResource Padding.Panel}" />
-        <Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
-        <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
-    </Style>
+	<Style Selector="Border.PanelNavigation">
+		<Setter Property="CornerRadius" Value="{DynamicResource Radius.Medium}" />
+		<Setter Property="Padding" Value="{DynamicResource Padding.Panel}" />
+		<Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
+		<Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+	</Style>
 
-    <Style Selector="StackPanel.ThemePanel">
-        <Setter Property="Spacing" Value="{DynamicResource Size.XXS}" />
-        <Setter Property="Orientation" Value="Horizontal" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-
-    <!-- Divider -->
-    <Style Selector="Border.Divider">
-        <Setter Property="Height" Value="{DynamicResource Size.XXS}" />
-        <Setter Property="Background" Value="{DynamicResource DividerBrush}" />
-        <Setter Property="Margin" Value="{DynamicResource Margin.Divider}" />
-    </Style>
-
-    <!-- Profile List Item -->
-    <Style Selector="Border.ProfileListItem">
-        <Setter Property="Padding" Value="{DynamicResource Padding.Control}" />
-        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Small}" />
-    </Style>
-
-    <Style Selector="StackPanel.ToolbarRow">
-        <Setter Property="Orientation" Value="Horizontal" />
-        <Setter Property="Spacing" Value="{DynamicResource Gap.Toolbar}" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="HorizontalAlignment" Value="Right" />
-    </Style>
-
-    <Style Selector="StackPanel.InputGroup">
-		<Setter Property="Spacing" Value="{DynamicResource Space.XS}" />
-        <Setter Property="Orientation" Value="Horizontal" />
-    </Style>
-
-    <Style Selector="StackPanel.MaterialDisplay">
-        <Setter Property="Spacing" Value="{DynamicResource Space.M}" />
-        <Setter Property="Orientation" Value="Horizontal" />
-    </Style>
-
-    <Style Selector="StackPanel.ColourDisplay">
+	<Style Selector="StackPanel.ThemePanel">
 		<Setter Property="Spacing" Value="{DynamicResource Space.S}" />
-        <Setter Property="Orientation" Value="Horizontal" />
-    </Style>
+		<Setter Property="Orientation" Value="Horizontal" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+	</Style>
 
-    <Style Selector="Border.ColourSwatch">
-        <Setter Property="Width" Value="{DynamicResource Size.ColourSwatch}" />
-        <Setter Property="Height" Value="{DynamicResource Size.ColourSwatch}" />
-        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Medium}" />
-    </Style>
+	<Style Selector="StackPanel.Content">
+		<Setter Property="Spacing" Value="{DynamicResource Space.M}" />
+	</Style>
 
-    <Style Selector="Grid.EditorForm">
-        <Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
-        <Setter Property="RowSpacing" Value="{DynamicResource Gap.FormRow}" />
-    </Style>
+	<Style Selector="StackPanel.ActionsBar">
+		<Setter Property="Orientation" Value="Horizontal" />
+		<Setter Property="HorizontalAlignment" Value="Center" />
+		<Setter Property="Spacing" Value="{DynamicResource Space.L}" />
+		<Setter Property="Margin" Value="{DynamicResource Margin.Control}" />
+	</Style>
 
-    <Style Selector="ScrollViewer.EditorTabScroll">
-        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-    </Style>
+	<Style Selector="StackPanel.Footer">
+		<Setter Property="Spacing" Value="{DynamicResource Space.S}" />
+	</Style>
 
-    <Style Selector="Border.EditorFooter">
-        <Setter Property="BorderBrush" Value="{DynamicResource PanelBackgroundBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}" />
-        <Setter Property="Padding" Value="{DynamicResource Padding.Panel}" />
-    </Style>
+	
+	<Style Selector="Border.Divider">
+		<Setter Property="Height" Value="{DynamicResource Height.Divider}" />
+		<Setter Property="Background" Value="{DynamicResource DividerBrush}" />
+		<Setter Property="Margin" Value="{DynamicResource Margin.Divider}" />
+	</Style>
 
-    <Style Selector="Grid.EditorFooterContainer">
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
+	<Style Selector="Border.ProfileListItem">
+		<Setter Property="Padding" Value="{DynamicResource Padding.Control}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Radius.Small}" />
+	</Style>
 
-    <Style Selector="Grid.DetailsGrid">
-        <Setter Property="ColumnSpacing" Value="{DynamicResource Space.M}" />
-        <Setter Property="RowSpacing" Value="{DynamicResource Space.S}" />
-    </Style>
+	<Style Selector="StackPanel.ToolbarRow">
+		<Setter Property="Orientation" Value="Horizontal" />
+		<Setter Property="Spacing" Value="{DynamicResource Gap.Toolbar}" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="HorizontalAlignment" Value="Right" />
+	</Style>
 
-    <Style Selector="Border.ColourSwatchOption">
-        <Setter Property="Width" Value="{DynamicResource Size.XXS}" />
-        <Setter Property="Height" Value="{DynamicResource Size.XXS}" />
-        <Setter Property="Margin" Value="{DynamicResource Margin.CompactControl}" />
-        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Small}" />
-    </Style>
+	<Style Selector="StackPanel.InputGroup">
+		<Setter Property="Spacing" Value="{DynamicResource Space.XS}" />
+		<Setter Property="Orientation" Value="Horizontal" />
+	</Style>
 
-    <Style Selector="Border.SpoolColourSwatch">
+	<Style Selector="StackPanel.MaterialDisplay">
+		<Setter Property="Spacing" Value="{DynamicResource Space.M}" />
+		<Setter Property="Orientation" Value="Horizontal" />
+	</Style>
+
+	<Style Selector="StackPanel.ColourDisplay">
+		<Setter Property="Spacing" Value="{DynamicResource Space.S}" />
+		<Setter Property="Orientation" Value="Horizontal" />
+	</Style>
+
+	<Style Selector="Border.ColourSwatch">
+		<Setter Property="Width" Value="{DynamicResource Size.ColourSwatch}" />
+		<Setter Property="Height" Value="{DynamicResource Size.ColourSwatch}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Radius.Medium}" />
+	</Style>
+
+	<Style Selector="Grid.EditorForm">
+		<Setter Property="Margin" Value="{DynamicResource Margin.Section}" />
+		<Setter Property="RowSpacing" Value="{DynamicResource Gap.FormRow}" />
+	</Style>
+
+	<Style Selector="ScrollViewer.EditorTabScroll">
+		<Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+		<Setter Property="HorizontalAlignment" Value="Stretch" />
+	</Style>
+
+	<Style Selector="Border.EditorFooter">
+		<Setter Property="BorderBrush" Value="{DynamicResource PanelBackgroundBrush}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Border.Thin}" />
+		<Setter Property="Padding" Value="{DynamicResource Padding.Panel}" />
+	</Style>
+
+	<Style Selector="Grid.EditorFooterContainer">
+		<Setter Property="VerticalAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="Grid.DetailsGrid">
+		<Setter Property="ColumnSpacing" Value="{DynamicResource Space.M}" />
+		<Setter Property="RowSpacing" Value="{DynamicResource Space.S}" />
+	</Style>
+
+	<Style Selector="Border.ColourSwatchOption">
+		<Setter Property="Width" Value="{DynamicResource Size.XXS}" />
+		<Setter Property="Height" Value="{DynamicResource Size.XXS}" />
+		<Setter Property="Margin" Value="{DynamicResource Margin.CompactControl}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Radius.Small}" />
+	</Style>
+
+	<Style Selector="Border.SpoolColourSwatch">
 		<Setter Property="Width" Value="{DynamicResource Size.XXXS}" />
 		<Setter Property="Height" Value="{DynamicResource Size.XXXS}" />
 		<Setter Property="Margin" Value="{DynamicResource Margin.Control}" />

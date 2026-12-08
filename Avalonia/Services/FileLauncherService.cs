@@ -40,6 +40,25 @@ namespace ThreeDPrintProjectTracker.Avalonia.Services
             throw new PlatformNotSupportedException("Unsupported OS for file launching.");
         }
 
+        public Task OpenUrlAsync(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
+                (uri.Scheme != Uri.UriSchemeHttp &&
+                 uri.Scheme != Uri.UriSchemeHttps))
+            {
+                throw new ArgumentException("A valid HTTP or HTTPS URL is required.",
+                    nameof(url));
+            }
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = uri.AbsoluteUri,
+                UseShellExecute = true
+            });
+
+            return Task.CompletedTask;
+        }
+
         #region Platform-specific helpers
         private static void OpenWindows(string path)
         {

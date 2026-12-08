@@ -75,6 +75,10 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
         public IAsyncRelayCommand ManageFilamentsAsyncCommand { get; }
         public IAsyncRelayCommand ManageMaterialsAsyncCommand { get; }
         public IAsyncRelayCommand ManagePrintersAsyncCommand { get; }
+        public IAsyncRelayCommand GettingStartedAsyncCommand { get; }
+        public IAsyncRelayCommand AboutAsyncCommand { get; }
+        public IAsyncRelayCommand ReportAnIssueAsyncCommand { get; }
+
         public IAsyncRelayCommand OpenSelectedPartCommand { get; }
 
         public MainWindowViewModel(IFileLauncherService fileLauncherService, IFolderSelectionService folderSelectionService,
@@ -95,6 +99,9 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
             ManageFilamentsAsyncCommand = new AsyncRelayCommand(ShowManageFilamentsAsync);
             ManageMaterialsAsyncCommand = new AsyncRelayCommand(ShowManageMaterialsAsync);
             ManagePrintersAsyncCommand = new AsyncRelayCommand(ShowManagePrintersAsync);
+            GettingStartedAsyncCommand = new AsyncRelayCommand(ShowGettingStartedAsync);
+            AboutAsyncCommand = new AsyncRelayCommand(ShowAboutAsync);
+            ReportAnIssueAsyncCommand = new AsyncRelayCommand(ReportIssueAsync);
             OpenSelectedPartCommand = new AsyncRelayCommand(OpenProjectPartFileAsync);
 
             ReloadProfiles();
@@ -234,6 +241,21 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
         private async Task ShowManageMaterialsAsync()
         {
             await _windowCreationService.ShowManageMaterialsAsync();
+        }
+
+        private async Task ShowGettingStartedAsync()
+        {
+            await _windowCreationService.ShowGettingStartedAsync();
+        }
+
+        private async Task ShowAboutAsync()
+        {
+            await _windowCreationService.ShowAboutAsync();
+        }
+
+        private async Task ReportIssueAsync()
+        {
+            await _fileLauncherService.OpenUrlAsync("https://github.com/aaronthomas235/3D-Print-Project-Tracker/issues");
         }
 
         private async Task ShowManagePrintersAsync()
