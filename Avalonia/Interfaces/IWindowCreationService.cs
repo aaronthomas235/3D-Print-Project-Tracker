@@ -7,5 +7,7 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces
         Task ShowManageFilamentsAsync();
         Task ShowManageMaterialsAsync();
         Task ShowManagePrintersAsync();
+        Task ShowGettingStartedAsync();
+        Task ShowAboutAsync();
     }
 }

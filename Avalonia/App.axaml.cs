@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using ThreeDPrintProjectTracker.Avalonia.Services;
@@ -8,7 +7,6 @@ using ThreeDPrintProjectTracker.Avalonia.Views;
 using ThreeDPrintProjectTracker.Engine.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Reflection;
 using ThreeDPrintProjectTracker.Engine.Services.Projects;
 using ThreeDPrintProjectTracker.Engine.Services.Printing;
 using ThreeDPrintProjectTracker.Engine.Services.Models;
@@ -25,7 +23,8 @@ using ThreeDPrintProjectTracker.Engine.Services;
 using ThreeDPrintProjectTracker.Avalonia.Factories;
 using ThreeDPrintProjectTracker.Engine.Interfaces.Materials;
 using ThreeDPrintProjectTracker.Engine.Services.Materials;
-using ThreeDPrintProjectTracker.Avalonia.ViewModels.Materials;
+using ThreeDPrintProjectTracker.Avalonia.ViewModels.Help;
+using ThreeDPrintProjectTracker.Avalonia.Views.Help;
 
 namespace ThreeDPrintProjectTracker.Avalonia
 {
@@ -93,6 +92,12 @@ namespace ThreeDPrintProjectTracker.Avalonia
 
             services.AddTransient<ManageMaterialsWindow>();
             services.AddTransient<ManageMaterialsWindowViewModel>();
+
+            services.AddTransient<GettingStartedWindow>();
+            services.AddTransient<GettingStartedWindowViewModel>();
+
+            services.AddTransient<AboutWindow>();
+            services.AddTransient<AboutWindowViewModel>();
         }
     }
 }

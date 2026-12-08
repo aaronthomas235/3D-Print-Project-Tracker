@@ -48,6 +48,12 @@
 			<MenuItem Classes="NavMenuItem" Header="_Preferences">
 				<MenuItem Classes="NavSubMenuItem" Header="_Dark Mode" ToggleType="CheckBox" IsChecked="{Binding IsUsingDarkTheme, Mode=TwoWay}" />
 			</MenuItem>
+
+			<MenuItem Classes="NavMenuItem" Header="_Help">
+				<MenuItem Classes="NavSubMenuItem" Header="_Getting Started" Command="{Binding GettingStartedAsyncCommand}" />
+				<MenuItem Classes="NavSubMenuItem" Header="_Report an Issue" Command="{Binding ReportAnIssueAsyncCommand}" />
+				<MenuItem Classes="NavSubMenuItem" Header="_About" Command="{Binding AboutAsyncCommand}" />
+			</MenuItem>
 		</Menu>
 
 		<Grid Grid.Row="1" Classes="PanelContainer" ColumnDefinitions="2*,3*" RowDefinitions="Auto,*">

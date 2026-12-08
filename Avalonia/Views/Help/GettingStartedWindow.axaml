@@ -1,0 +1,64 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="ThreeDPrintProjectTracker.Avalonia.GettingStartedWindow"
+        Background="{DynamicResource MainBackgroundBrush}"
+        Icon="/Assets/3D_Print_Project_Tracker.ico"
+        Title="Getting Started"
+        WindowStartupLocation="CenterOwner"
+        MinWidth="{DynamicResource Window.GettingStarted.MinWidth}"
+        MinHeight="{DynamicResource Window.GettingStarted.MinHeight}"
+        Width="{DynamicResource Window.GettingStarted.Width}"
+        Height="{DynamicResource Window.GettingStarted.Height}">
+    
+    <ScrollViewer>
+        <StackPanel Margin="28" Spacing="20">
+            
+            <StackPanel Spacing="6">
+                <TextBlock Text="Welcome to My Project" Classes="BaseText Title"/>
+
+                <TextBlock Text="Your workspace for organising and tracking 3D printing projects." Classes="BaseText Description"/>
+            </StackPanel>
+
+            <Border Classes="PanelCommon">
+                <StackPanel Classes="Content">
+                    <TextBlock Text="1. Set up your equipment" Classes="BaseText SubHeading"/>
+                    <TextBlock Text="Manage Printers" Classes="BaseText BaseLabel"/>
+                    <TextBlock Text="Add your 3D printers and configure their profiles." Classes="BaseText"/>
+                    <TextBlock Text="Manage Materials and Filament Spools" Classes="BaseText BaseLabel"/>
+                    <TextBlock Text="Configure your filament materials and add the spools available in your workspace." Classes="BaseText"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="PanelCommon">
+                <StackPanel Classes="Content">
+                    <TextBlock Text="2. Create or open a project" Classes="BaseText SubHeading"/>
+                    <TextBlock Text="Use File → New to create a project tracker, or File → Open to load an existing project folder." Classes="BaseText"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="PanelCommon">
+                <StackPanel Classes="Content">
+                    <TextBlock Text="3. Track your parts" Classes="BaseText SubHeading"/>
+                    <TextBlock Text="Use the project tree to browse your parts and subassemblies." Classes="BaseText"/>
+                    <TextBlock Text="• Tick checkboxes to mark parts as completed." Classes="BaseText"/>
+                    <TextBlock Text="• Select a part to view its dimensions, print time and material usage." Classes="BaseText"/>
+                    <TextBlock Text="• Select a printer profile for the selected part." Classes="BaseText"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="PanelCommon">
+                <StackPanel Classes="Content">
+                    <TextBlock Text="Need more help?" Classes="BaseText SubHeading"/>
+
+                    <TextBlock Text="Visit the project README or report an issue on GitHub." Classes="BaseText"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="Close" IsCancel="True" Classes="PrimaryButton CancelButton" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>
