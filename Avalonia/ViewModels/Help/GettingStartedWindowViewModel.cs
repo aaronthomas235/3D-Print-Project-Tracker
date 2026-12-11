@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CommunityToolkit.Mvvm.Input;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,14 @@ using System.Threading.Tasks;
 
 namespace ThreeDPrintProjectTracker.Avalonia.ViewModels.Help
 {
-    public class GettingStartedWindowViewModel
+    public partial class GettingStartedWindowViewModel
     {
+        public event EventHandler? CloseRequested;
+
+        [RelayCommand]
+        private void Close()
+        {
+            CloseRequested?.Invoke(this, EventArgs.Empty);
+        }
     }
 }

@@ -13,6 +13,8 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels.Help
     {
         private readonly IFileLauncherService _fileLauncherService;
 
+        public event EventHandler? CloseRequested;
+
         private const string RepositoryUrl = "https://github.com/aaronthomas235/3D-Print-Project-Tracker";
 
         private const string IssuesUrl = RepositoryUrl + "/issues";
@@ -44,6 +46,12 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels.Help
         private async Task ReportIssueAsync()
         {
             await _fileLauncherService.OpenUrlAsync(IssuesUrl);
+        }
+
+        [RelayCommand]
+        private void Close()
+        {
+            CloseRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }
