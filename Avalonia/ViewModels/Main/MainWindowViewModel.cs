@@ -24,6 +24,7 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
         private readonly IFolderSelectionService _folderSelectionService;
         private readonly IThemeChangerService _themeChangerService;
         private readonly IWindowCreationService _windowCreationService;
+        private readonly IDialogService _dialogService;
         private readonly IProjectTreeItemViewModelFactory _projectTreeItemViewModelFactory;
         private readonly IProjectTreeCoordinationService _projectTreeCoordinationService;
         private readonly IPrinterProfileService _printerProfileService;
@@ -82,13 +83,14 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
         public IAsyncRelayCommand OpenSelectedPartCommand { get; }
 
         public MainWindowViewModel(IFileLauncherService fileLauncherService, IFolderSelectionService folderSelectionService,
-        IThemeChangerService themeChangerService, IWindowCreationService windowCreationService, IProjectTreeItemViewModelFactory projectTreeItemViewModelFactory,
+        IThemeChangerService themeChangerService, IWindowCreationService windowCreationService, IDialogService dialogService, IProjectTreeItemViewModelFactory projectTreeItemViewModelFactory,
         IProjectTreeCoordinationService projectTreeCoordinationService, IPrinterProfileService printerProfileService)
         {
             _fileLauncherService = fileLauncherService ?? throw new ArgumentNullException(nameof(fileLauncherService));
             _folderSelectionService = folderSelectionService ?? throw new ArgumentNullException(nameof(folderSelectionService));
             _themeChangerService = themeChangerService ?? throw new ArgumentNullException(nameof(themeChangerService));
             _windowCreationService = windowCreationService ?? throw new ArgumentNullException(nameof(windowCreationService));
+            _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _projectTreeItemViewModelFactory = projectTreeItemViewModelFactory ?? throw new ArgumentNullException(nameof(projectTreeItemViewModelFactory));
             _projectTreeCoordinationService = projectTreeCoordinationService ?? throw new ArgumentNullException(nameof(projectTreeCoordinationService));
             _printerProfileService = printerProfileService ?? throw new ArgumentNullException(nameof(printerProfileService));
@@ -230,7 +232,18 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
             var treeViewState = CaptureTreeViewState();
 
-            await _projectTreeCoordinationService.SaveProjectsAsync(ProjectsRootFolder, treeViewState);
+            try
+            {
+                await _projectTreeCoordinationService.SaveProjectsAsync(ProjectsRootFolder,treeViewState);
+
+                await _dialogService.ShowInformationAsync("Saved File", "Your project has been saved successfully.");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Failed to save project: {ex}");
+
+                await _dialogService.ShowErrorAsync("Save Failed", "An error occurred while saving your project.");
+            }
         }
 
         private async Task ShowManageFilamentsAsync()

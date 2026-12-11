@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ThreeDPrintProjectTracker.Avalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="using:ThreeDPrintProjectTracker.Avalonia.ViewModels.Dialogs"
+        mc:Ignorable="d"
+        x:Class="ThreeDPrintProjectTracker.Avalonia.Views.Dialogs.MessageDialog"
+        x:DataType="viewmodels:MessageDialogViewModel"
+        Background="{DynamicResource MainBackgroundBrush}"
+        Icon="/Assets/3D_Print_Project_Tracker.ico"
+        Title="{Binding Title}"
+        WindowStartupLocation="CenterOwner"
+        MinWidth="{DynamicResource Window.Message.MinWidth}"
+        MinHeight="{DynamicResource Window.Message.MinHeight}"
+        Width="{DynamicResource Window.Message.Width}"
+        Height="{DynamicResource Window.Message.Height}">
+
+    <!-- TODO: Update to use classes and pre-defined styling -->
+    
+    <StackPanel Margin="24" Spacing="20">
+        <TextBlock
+            Text="{Binding Message}"
+            TextWrapping="Wrap"
+            HorizontalAlignment="Center"/>
+
+        <StackPanel
+            x:Name="ButtonPanel"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Spacing="10">
+
+            <Button
+                x:Name="CancelButton"
+                Content="Cancel"
+                IsVisible="False"
+                Click="OnCancelClicked"/>
+
+            <Button
+                x:Name="ConfirmButton"
+                Content="OK"
+                Click="OnConfirmClicked"/>
+        </StackPanel>
+    </StackPanel>
+
+</Window>

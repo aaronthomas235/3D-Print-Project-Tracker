@@ -107,6 +107,14 @@
 	<x:Double x:Key="Window.About.MinWidth">380</x:Double>
 	<x:Double x:Key="Window.About.MinHeight">350</x:Double>
 
+	<!-- Message Dialog Window -->
+	<x:Double x:Key="Window.Message.Width">400</x:Double>
+	<x:Double x:Key="Window.Message.Height">100</x:Double>
+	<x:Double x:Key="Window.Message.MinWidth">400</x:Double>
+	<x:Double x:Key="Window.Message.MinHeight">100</x:Double>
+	<x:Double x:Key="Window.About.MaxWidth">500</x:Double>
+	<x:Double x:Key="Window.About.MaxHeight">300</x:Double>
+
 	<!-- Panel Widths -->
 	<x:Double x:Key="Width.Zero">0</x:Double>
 	<x:Double x:Key="Width.NavigationPanel">280</x:Double>

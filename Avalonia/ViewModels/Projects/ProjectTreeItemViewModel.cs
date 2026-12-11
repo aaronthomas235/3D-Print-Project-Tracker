@@ -159,6 +159,11 @@ namespace ThreeDPrintProjectTracker.Avalonia.ViewModels
 
         partial void OnIsCompletedChanged(bool value)
         {
+            if (_isRestoringCompletionState)
+            {
+                return;
+            }
+
             foreach (var child in Children)
             {
                 if (child.IsCompleted != value)

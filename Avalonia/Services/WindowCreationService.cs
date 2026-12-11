@@ -1,11 +1,12 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using ThreeDPrintProjectTracker.Engine.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
+using ThreeDPrintProjectTracker.Avalonia.ViewModels.Dialogs;
+using ThreeDPrintProjectTracker.Avalonia.Views.Dialogs;
 using ThreeDPrintProjectTracker.Avalonia.Views.Help;
+using ThreeDPrintProjectTracker.Engine.Interfaces;
 
 namespace ThreeDPrintProjectTracker.Avalonia.Services
 {
@@ -40,5 +41,31 @@ namespace ThreeDPrintProjectTracker.Avalonia.Services
         public async Task ShowManageMaterialsAsync() => await ShowDialogAsync<ManageMaterialsWindow>();
         public async Task ShowGettingStartedAsync() => await ShowDialogAsync<GettingStartedWindow>();
         public async Task ShowAboutAsync() => await ShowDialogAsync<AboutWindow>();
+
+        public async Task<TResult?> ShowDialogAsync<TWindow, TResult>(Action<TWindow> configure)
+            where TWindow : Window
+        {
+            ArgumentNullException.ThrowIfNull(configure);
+
+            var window = _services.GetRequiredService<TWindow>();
+
+            configure(window);
+
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+            return await window.ShowDialog<TResult>(GetMainWindow());
+        }
+
+        public async Task<TResult?> ShowMessageDialogAsync<TResult>(string title, string message, Action<MessageDialog> configure)
+        {
+            var vm = new MessageDialogViewModel(title, message);
+            var window = new MessageDialog(vm);
+
+            configure(window);
+
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+            return await window.ShowDialog<TResult>(GetMainWindow());
+        }
     }
 }
