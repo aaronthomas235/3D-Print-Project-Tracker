@@ -1,5 +1,4 @@
 ﻿using Avalonia.Controls;
-using Avalonia.Data;
 using Avalonia.Platform.Storage;
 using System.Threading.Tasks;
 using ThreeDPrintProjectTracker.Avalonia.Interfaces;

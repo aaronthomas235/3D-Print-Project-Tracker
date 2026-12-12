@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.ObjectModel;
-using System.Linq;
-using ThreeDPrintProjectTracker.Avalonia.Interfaces;
+﻿using ThreeDPrintProjectTracker.Avalonia.Interfaces;
 using ThreeDPrintProjectTracker.Avalonia.ViewModels;
-using ThreeDPrintProjectTracker.Engine.Interfaces;
 using ThreeDPrintProjectTracker.Engine.Interfaces.Analysis;
-using ThreeDPrintProjectTracker.Engine.Interfaces.Infrastructure;
-using ThreeDPrintProjectTracker.Engine.Interfaces.Models;
-using ThreeDPrintProjectTracker.Engine.Interfaces.Printing;
 using ThreeDPrintProjectTracker.Engine.Models.Projects;
 
 namespace ThreeDPrintProjectTracker.Avalonia.Factories

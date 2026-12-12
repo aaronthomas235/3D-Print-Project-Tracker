@@ -7,7 +7,6 @@ using ThreeDPrintProjectTracker.Avalonia.Factories;
 using ThreeDPrintProjectTracker.Avalonia.Interfaces;
 using ThreeDPrintProjectTracker.Avalonia.Services;
 using ThreeDPrintProjectTracker.Avalonia.ViewModels;
-using ThreeDPrintProjectTracker.Avalonia.ViewModels.Dialogs;
 using ThreeDPrintProjectTracker.Avalonia.ViewModels.Help;
 using ThreeDPrintProjectTracker.Avalonia.Views;
 using ThreeDPrintProjectTracker.Avalonia.Views.Dialogs;
