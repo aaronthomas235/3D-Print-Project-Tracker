@@ -12,6 +12,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
         private readonly IMaterialService _materialService;
 
         public event Action? SpoolsChanged;
+        public event Action? SpoolsModified;
 
         private readonly Guid _defaultSpoolId;
 
@@ -52,6 +53,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
 
             _spools[spool.Id] = spool;
             SpoolsChanged?.Invoke();
+            SpoolsModified?.Invoke();
         }
 
         public void UpdateSpool(Spool spool)
@@ -68,6 +70,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
 
             _spools[spool.Id] = spool;
             SpoolsChanged?.Invoke();
+            SpoolsModified?.Invoke();
         }
 
         public bool RemoveSpool(Guid id)
@@ -80,7 +83,10 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
             var removed = _spools.Remove(id);
 
             if (removed)
+            {
                 SpoolsChanged?.Invoke();
+                SpoolsModified?.Invoke();
+            }
 
             return removed;
         }
@@ -112,6 +118,11 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
             }
 
             SpoolsChanged?.Invoke();
+        }
+
+        public void ResetToDefaults()
+        {
+            ReplaceSpools([DefaultSpools.Default]);
         }
 
         public IReadOnlyCollection<Spool> GetAllSpools() => _spools.Values;

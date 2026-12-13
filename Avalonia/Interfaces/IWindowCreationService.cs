@@ -1,4 +1,6 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
+using ThreeDPrintProjectTracker.Avalonia.Views.Dialogs;
 
 namespace ThreeDPrintProjectTracker.Engine.Interfaces
 {
@@ -9,5 +11,6 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces
         Task ShowManagePrintersAsync();
         Task ShowGettingStartedAsync();
         Task ShowAboutAsync();
+        Task<TResult?> ShowMessageDialogAsync<TResult>(string title, string message, Action<MessageDialog> configure);
     }
 }

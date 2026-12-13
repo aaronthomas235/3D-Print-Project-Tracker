@@ -11,21 +11,27 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
         private readonly Dictionary<Guid, MaterialDefinition> _materials;
 
         public event Action? MaterialsChanged;
+        public event Action? MaterialsModified;
 
         private readonly Guid _defaultMaterialId;
 
         public MaterialService()
         {
-            var defaults = new[]
-            {
-                DefaultMaterialCatalog.Pla,
-                DefaultMaterialCatalog.Abs,
-                DefaultMaterialCatalog.Tpu
-            };
+            var defaults = GetDefaultMaterials().ToArray();
 
             _materials = defaults.ToDictionary(m => m.Id, m => m);
 
             _defaultMaterialId = defaults[0].Id;
+        }
+
+        private static IEnumerable<MaterialDefinition> GetDefaultMaterials()
+        {
+            return
+            [
+                DefaultMaterialCatalog.Pla,
+                DefaultMaterialCatalog.Abs,
+                DefaultMaterialCatalog.Tpu
+            ];
         }
 
         public MaterialDefinition GetDefault()
@@ -48,6 +54,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
 
             _materials[material.Id] = material;
             MaterialsChanged?.Invoke();
+            MaterialsModified?.Invoke();
         }
 
         public void UpdateMaterial(MaterialDefinition material)
@@ -59,6 +66,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
 
             _materials[material.Id] = material;
             MaterialsChanged?.Invoke();
+            MaterialsModified?.Invoke();
         }
 
         public bool RemoveMaterial(Guid id)
@@ -71,7 +79,11 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
             var removed = _materials.Remove(id);
 
             if (removed)
+            {
                 MaterialsChanged?.Invoke();
+                MaterialsModified?.Invoke();
+            }
+
 
             return removed;
         }
@@ -95,6 +107,11 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Materials
             }
 
             MaterialsChanged?.Invoke();
+        }
+
+        public void ResetToDefaults()
+        {
+            ReplaceMaterials(GetDefaultMaterials());
         }
 
         public IReadOnlyCollection<MaterialDefinition> GetAllMaterials() => _materials.Values;

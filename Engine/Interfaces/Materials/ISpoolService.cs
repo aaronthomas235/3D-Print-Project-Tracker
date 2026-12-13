@@ -6,6 +6,8 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Materials
 {
     public interface ISpoolService
     {
+        event Action? SpoolsChanged;
+        event Action? SpoolsModified;
         Spool GetDefault();
         Spool? GetSpoolById(Guid id);
 
@@ -14,6 +16,7 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Materials
         bool RemoveSpool(Guid id);
 
         void ReplaceSpools(IEnumerable<Spool> spools);
+        void ResetToDefaults();
         IReadOnlyCollection<Spool> GetAllSpools();
     }
 }

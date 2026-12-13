@@ -37,7 +37,7 @@
         
         <StackPanel Grid.Row="1" Classes="Footer">
             <TextBlock Text="{Binding Copyright}" Classes="BaseText SecondaryStatusText"/>
-            <Button Content="Close" IsCancel="True" Classes=" PrimaryButton CancelButton"/>
+            <Button Content="Close" Command="{Binding CloseCommand}" Classes="PrimaryButton CancelButton" />
         </StackPanel>
     </Grid>
 </Window>
