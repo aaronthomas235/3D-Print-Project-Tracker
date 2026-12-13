@@ -20,31 +20,41 @@ namespace ThreeDPrintProjectTracker.Engine.Services
         private readonly IPrinterProfileService _printerProfileService;
         private readonly ISpoolService _spoolService;
 
-        public ProjectTreeCoordinationService(
-            IFileManagementService fileManagementService,
-            IProjectTreeBuilderService projectTreeBuilderService,
-            IMaterialService materialService,
-            IPrinterProfileService printerProfileService,
-            ISpoolService spoolService)
+        public ProjectTreeCoordinationService(IFileManagementService fileManagementService, IProjectTreeBuilderService projectTreeBuilderService, IMaterialService materialService,
+            IPrinterProfileService printerProfileService, ISpoolService spoolService)
         {
-            _fileManagementService = fileManagementService
-                ?? throw new ArgumentNullException(nameof(fileManagementService));
+            _fileManagementService = fileManagementService ?? throw new ArgumentNullException(nameof(fileManagementService));
 
-            _projectTreeBuilderService = projectTreeBuilderService
-                ?? throw new ArgumentNullException(nameof(projectTreeBuilderService));
+            _projectTreeBuilderService = projectTreeBuilderService ?? throw new ArgumentNullException(nameof(projectTreeBuilderService));
 
-            _materialService = materialService
-                ?? throw new ArgumentNullException(nameof(materialService));
+            _materialService = materialService ?? throw new ArgumentNullException(nameof(materialService));
 
-            _printerProfileService = printerProfileService
-                ?? throw new ArgumentNullException(nameof(printerProfileService));
+            _printerProfileService = printerProfileService ?? throw new ArgumentNullException(nameof(printerProfileService));
 
-            _spoolService = spoolService
-                ?? throw new ArgumentNullException(nameof(spoolService));
+            _spoolService = spoolService ?? throw new ArgumentNullException(nameof(spoolService));
+        }
+
+        public Task<ProjectLoadResult> CreateNewProjectAsync(string projectFolderPath)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(projectFolderPath);
+
+            _materialService.ResetToDefaults();
+            _printerProfileService.ResetToDefaults();
+            _spoolService.ResetToDefaults();
+
+            var tree = _projectTreeBuilderService.BuildTree(projectFolderPath);
+
+            return Task.FromResult(new ProjectLoadResult
+            {
+                ProjectTreeItems = tree,
+                TreeViewState = new TreeViewState()
+            });
         }
 
         public async Task<ProjectLoadResult> LoadProjectsAsync(string projectFolderPath)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(projectFolderPath);
+
             var project = await _fileManagementService.LoadProjectAsync(projectFolderPath);
 
             if (project != null)
@@ -54,6 +64,12 @@ namespace ThreeDPrintProjectTracker.Engine.Services
                 _materialService.ReplaceMaterials(project.Materials);
                 _printerProfileService.ReplaceProfiles(project.PrinterProfiles);
                 _spoolService.ReplaceSpools(project.Spools);
+            }
+            else
+            {
+                _materialService.ResetToDefaults();
+                _printerProfileService.ResetToDefaults();
+                _spoolService.ResetToDefaults();
             }
 
             var tree = _projectTreeBuilderService.BuildTree(projectFolderPath);

@@ -71,6 +71,7 @@ namespace ThreeDPrintProjectTracker.Avalonia
             services.AddSingleton<IThemeChangerService, ThemeChangerService>();
             services.AddSingleton<IFolderSelectionService, FolderSelectionService>();
             services.AddSingleton<IDialogService, DialogService>();
+            services.AddSingleton<IProjectStateService, ProjectStateService>();
 
             services.AddSingleton<IPrintItemAnalysisService, ProjectItemAnalysisService>();
             services.AddSingleton<IProjectTreeCoordinationService, ProjectTreeCoordinationService>();

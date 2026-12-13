@@ -6,6 +6,7 @@
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Assets\3D_Print_Project_Tracker.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,6 +21,10 @@
   <ItemGroup>
     <None Remove="Assets\3D_Print_Project_Tracker.ico" />
     <None Remove="Assets\3D_Print_Project_Tracker.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\3D_Print_Project_Tracker.ico" />
   </ItemGroup>
 
   <ItemGroup>

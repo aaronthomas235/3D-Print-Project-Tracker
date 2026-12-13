@@ -11,6 +11,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
         private readonly Dictionary<Guid, PrinterProfile> _profiles;
 
         public event Action? ProfilesChanged;
+        public event Action? ProfilesModified;
 
         private readonly Guid _defaultProfileId;
         public PrinterProfileService()
@@ -44,6 +45,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
 
             _profiles[profile.Id] = profile;
             ProfilesChanged?.Invoke();
+            ProfilesModified?.Invoke();
         }
 
         public void UpdateProfile(PrinterProfile profile)
@@ -55,6 +57,7 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
 
             _profiles[profile.Id] = profile;
             ProfilesChanged?.Invoke();
+            ProfilesModified?.Invoke();
         }
 
         public bool RemoveProfile(Guid id)
@@ -66,7 +69,10 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
 
             var removed = _profiles.Remove(id);
             if (removed)
+            {
                 ProfilesChanged?.Invoke();
+                ProfilesModified?.Invoke();
+            }
 
             return removed;
         }
@@ -90,6 +96,11 @@ namespace ThreeDPrintProjectTracker.Engine.Services.Printing
             }
 
             ProfilesChanged?.Invoke();
+        }
+
+        public void ResetToDefaults()
+        {
+            ReplaceProfiles([DefaultPrinterProfiles.Default]);
         }
 
         public IReadOnlyCollection<PrinterProfile> GetAllPrinterProfiles() => _profiles.Values;

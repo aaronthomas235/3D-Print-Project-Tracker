@@ -7,6 +7,7 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Materials
     public interface IMaterialService
     {
         event Action? MaterialsChanged;
+        event Action? MaterialsModified;
         MaterialDefinition GetDefault();
         MaterialDefinition? GetMaterialById(Guid id);
 
@@ -15,6 +16,7 @@ namespace ThreeDPrintProjectTracker.Engine.Interfaces.Materials
         bool RemoveMaterial(Guid id);
 
         void ReplaceMaterials(IEnumerable<MaterialDefinition> materials);
+        void ResetToDefaults();
 
         IReadOnlyCollection<MaterialDefinition> GetAllMaterials();
     }
